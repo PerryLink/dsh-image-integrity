@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-image-integrity-hero-en-dark.webp">
-  <img src="docs/assets/dsh-image-integrity-hero-en-light.webp" width="100%" alt="dsh-image-integrity: 100 जोड़ों का फ़्रोज़न बेंचमार्क — manipulated precision, recall और F1 सभी 1.0000, false-positive दर 0.0000, दाईं ओर TP 50 / FP 0 / TN 50 / FN 0; नीचे तीन मैच प्रकार, Markdown + SARIF रिपोर्ट सतह, और यह सीमा कि यह दोबारा इस्तेमाल किए गए पिक्सेल ढूँढता है, हेरफेर का इरादा नहीं">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-image-integrity/main/docs/assets/dsh-image-integrity-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-image-integrity/main/docs/assets/dsh-image-integrity-hero-en-light.webp" width="100%" alt="dsh-image-integrity: 100 जोड़ों का फ़्रोज़न बेंचमार्क — manipulated precision, recall और F1 सभी 1.0000, false-positive दर 0.0000, दाईं ओर TP 50 / FP 0 / TN 50 / FN 0; नीचे तीन मैच प्रकार, Markdown + SARIF रिपोर्ट सतह, और यह सीमा कि यह दोबारा इस्तेमाल किए गए पिक्सेल ढूँढता है, हेरफेर का इरादा नहीं">
 </picture>
 
 # dsh-image-integrity
@@ -29,8 +29,8 @@
 कैसे काम करता है: PNG डिकोड → luma → 16×16 ब्लॉक → माध्य-सीमा बिट पैटर्न (चमक के अंतर के प्रति मज़बूत) + शून्य-माध्य NCC पुष्टि। सपाट **या किसी फ़िट किए गए तल के करीब** वाले ब्लॉक छोड़ दिए जाते हैं, इसलिए चिकनी ग्रेडिएंट "डुप्लिकेट" नहीं बताई जाती।
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-image-integrity-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-image-integrity-flow-v5-light.svg" width="100%" alt="dsh-image-integrity संरचना: PNG को RGBA और luma में डिकोड किया जाता है और पिक्सेल सीमा इन्फ़्लेट से पहले IHDR से जाँची जाती है; सपाट और लगभग-तल ब्लॉक छोड़ने के बाद बाकी 16×16 ब्लॉकों से माध्य-सीमा बिट पैटर्न की फ़िंगरप्रिंट बनती है; संभावित शिफ़्ट हैमिंग दूरी और NCC से डिफ़ॉल्ट के विरुद्ध पुष्ट होते हैं; और matches[] REP एविडेंस तथा Markdown और SARIF 2.1.0 रिपोर्ट बन जाता है; डायग्राम के टोकन लेबल असली फ़ील्ड और डिफ़ॉल्ट हैं">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-image-integrity/main/docs/assets/dsh-image-integrity-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-image-integrity/main/docs/assets/dsh-image-integrity-flow-v5-light.svg" width="100%" alt="dsh-image-integrity संरचना: PNG को RGBA और luma में डिकोड किया जाता है और पिक्सेल सीमा इन्फ़्लेट से पहले IHDR से जाँची जाती है; सपाट और लगभग-तल ब्लॉक छोड़ने के बाद बाकी 16×16 ब्लॉकों से माध्य-सीमा बिट पैटर्न की फ़िंगरप्रिंट बनती है; संभावित शिफ़्ट हैमिंग दूरी और NCC से डिफ़ॉल्ट के विरुद्ध पुष्ट होते हैं; और matches[] REP एविडेंस तथा Markdown और SARIF 2.1.0 रिपोर्ट बन जाता है; डायग्राम के टोकन लेबल असली फ़ील्ड और डिफ़ॉल्ट हैं">
 </picture>
 
 *संरचना: डिकोड → फ़िंगरप्रिंट → मिलान; `matches[]` और उससे व्युत्पन्न `analysis` दो आउटपुट हैं, और हर मैच अपने निर्देशांक, प्रकार, हैमिंग दूरी और NCC के साथ आता है। डायग्राम के टोकन लेबल असली फ़ील्ड नाम और डिफ़ॉल्ट हैं, इसलिए एक ही चित्र पाँचों भाषाओं के लिए काम आता है।*
@@ -100,7 +100,7 @@ dsh --profile <name> --dump-config | grep dsh-image-integrity
 
 ## मूल्यांकन
 
-![dsh-image-integrity टेस्ट सूट और बेंचमार्क: 23 टेस्ट की असली रन — PNG डिकोडिंग, डुप्लिकेट और दर्पण ब्लॉक पहचान, सपाट व ग्रेडिएंट छवि के false-positive नियंत्रण और माउंट कॉन्ट्रैक्ट सभी पास — इसके बाद 100 सिंथेटिक जोड़ों पर बेंचमार्क का असली stdout: manipulated precision, recall और F1 1.0000, false-positive दर 0.0000, कोई जोड़ा गलत वर्गीकृत नहीं](docs/assets/dsh-image-integrity-demo.gif)
+![dsh-image-integrity टेस्ट सूट और बेंचमार्क: 23 टेस्ट की असली रन — PNG डिकोडिंग, डुप्लिकेट और दर्पण ब्लॉक पहचान, सपाट व ग्रेडिएंट छवि के false-positive नियंत्रण और माउंट कॉन्ट्रैक्ट सभी पास — इसके बाद 100 सिंथेटिक जोड़ों पर बेंचमार्क का असली stdout: manipulated precision, recall और F1 1.0000, false-positive दर 0.0000, कोई जोड़ा गलत वर्गीकृत नहीं](https://raw.githubusercontent.com/PerryLink/dsh-image-integrity/main/docs/assets/dsh-image-integrity-demo.gif)
 
 *एनिमेटेड: 2026-11-21 को `pnpm test` का असली आउटपुट और `pnpm run bench:images` का असली stdout (`BENCH_DIR` `dsh-research-bench` चेकआउट की ओर; फ़्रोज़न 100-जोड़ों वाला सिंथेटिक डेटासेट, कोई नेटवर्क नहीं)। पास-मार्कर छोड़े गए हैं क्योंकि टर्मिनल फ़ॉन्ट में वह ग्लिफ़ नहीं है; फ़ाइल नाम, गिनतियाँ और बेंचमार्क पंक्तियाँ शब्दशः हैं।*
 

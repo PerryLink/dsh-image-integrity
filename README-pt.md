@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-image-integrity-hero-en-dark.webp">
-  <img src="docs/assets/dsh-image-integrity-hero-en-light.webp" width="100%" alt="dsh-image-integrity: o benchmark congelado de 100 pares — precision, recall e F1 das imagens manipuladas em 1.0000, taxa de falsos positivos 0.0000, com TP 50 / FP 0 / TN 50 / FN 0 à direita; abaixo, os três tipos de correspondência, a superfície de relatório Markdown + SARIF e o limite de que encontra pixels reutilizados, não intenção de manipulação">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-image-integrity/main/docs/assets/dsh-image-integrity-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-image-integrity/main/docs/assets/dsh-image-integrity-hero-en-light.webp" width="100%" alt="dsh-image-integrity: o benchmark congelado de 100 pares — precision, recall e F1 das imagens manipuladas em 1.0000, taxa de falsos positivos 0.0000, com TP 50 / FP 0 / TN 50 / FN 0 à direita; abaixo, os três tipos de correspondência, a superfície de relatório Markdown + SARIF e o limite de que encontra pixels reutilizados, não intenção de manipulação">
 </picture>
 
 # dsh-image-integrity
@@ -29,8 +29,8 @@
 Como funciona: decodificar PNG → luma → blocos de 16×16 → padrão de bits por limiar de média (robusto a deslocamentos de brilho) + confirmação NCC de média zero. Blocos planos **ou próximos de um plano ajustado** são pulados, então um gradiente suave não é reportado como "duplicado".
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-image-integrity-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-image-integrity-flow-v5-light.svg" width="100%" alt="dsh-image-integrity estrutura: um PNG é decodificado para RGBA e luma com o teto de pixels checado no IHDR antes de inflar; os blocos de 16×16 viram impressões digitais por padrão de bits de limiar de média após pular blocos planos e quase planos; deslocamentos candidatos são confirmados por distância de Hamming e NCC contra os padrões; e matches[] vira evidência REP mais um relatório Markdown e SARIF 2.1.0; os rótulos de token do diagrama são os campos e padrões reais">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-image-integrity/main/docs/assets/dsh-image-integrity-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-image-integrity/main/docs/assets/dsh-image-integrity-flow-v5-light.svg" width="100%" alt="dsh-image-integrity estrutura: um PNG é decodificado para RGBA e luma com o teto de pixels checado no IHDR antes de inflar; os blocos de 16×16 viram impressões digitais por padrão de bits de limiar de média após pular blocos planos e quase planos; deslocamentos candidatos são confirmados por distância de Hamming e NCC contra os padrões; e matches[] vira evidência REP mais um relatório Markdown e SARIF 2.1.0; os rótulos de token do diagrama são os campos e padrões reais">
 </picture>
 
 *Estrutura: decodificar → impressão digital → corresponder; `matches[]` e o `analysis` derivado são as duas saídas, e cada correspondência carrega suas coordenadas, tipo, distância de Hamming e NCC. Os rótulos de token do diagrama são os nomes de campo e padrões reais, então a mesma imagem serve aos cinco idiomas.*
@@ -101,7 +101,7 @@ dsh --profile <name> --dump-config | grep dsh-image-integrity
 
 ## Avaliação
 
-![dsh-image-integrity suíte de testes e benchmark: uma execução real dos 23 testes — decodificação PNG, detecção de blocos duplicados e espelhados, os controles de falsos positivos em imagem plana e em gradiente e o contrato de montagem passam — seguida do stdout real do benchmark sobre 100 pares sintéticos: precision, recall e F1 das imagens manipuladas em 1.0000, taxa de falsos positivos 0.0000, nenhum par classificado errado](docs/assets/dsh-image-integrity-demo.gif)
+![dsh-image-integrity suíte de testes e benchmark: uma execução real dos 23 testes — decodificação PNG, detecção de blocos duplicados e espelhados, os controles de falsos positivos em imagem plana e em gradiente e o contrato de montagem passam — seguida do stdout real do benchmark sobre 100 pares sintéticos: precision, recall e F1 das imagens manipuladas em 1.0000, taxa de falsos positivos 0.0000, nenhum par classificado errado](https://raw.githubusercontent.com/PerryLink/dsh-image-integrity/main/docs/assets/dsh-image-integrity-demo.gif)
 
 *Animado: a saída real de `pnpm test` e o stdout real de `pnpm run bench:images` em 2026-11-21 (`BENCH_DIR` apontando para o checkout do `dsh-research-bench`; conjunto sintético congelado de 100 pares, sem rede). As marcas de aprovação são omitidas porque a fonte do terminal não tem esse glifo; os nomes de arquivo, as contagens e as linhas do benchmark são literais.*
 
