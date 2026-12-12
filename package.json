@@ -1,6 +1,6 @@
 {
   "name": "dsh-image-integrity",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "description": "Image integrity checks for DeepSeek Harness: zero-dependency 8-bit PNG decoding (grey/RGB/RGBA) with mean-threshold block fingerprints and NCC confirmation to find duplicated or mirrored regions inside one figure or shared between two figures, plus REP evidence and Markdown/SARIF reports. Finds reused pixels, not manipulation intent; JPEG is out of scope in v0.1.",
   "author": "PerryLink contributors",
   "repository": {
@@ -67,9 +67,9 @@
   },
   "dependencies": {},
   "devDependencies": {
-    "@deepseek-ai/cordis": "4.2.0-alpha.3",
-    "@deepseek-ai/dsh-tools": "0.2.3-alpha.4",
-    "@deepseek-ai/schemastery": "3.20.0-alpha.3",
+    "@deepseek-ai/cordis": "4.2.0-alpha.4",
+    "@deepseek-ai/dsh-tools": "0.3.0-alpha.1",
+    "@deepseek-ai/schemastery": "3.20.0-alpha.4",
     "@perrylink/dsh-research-core": "file:../dsh-research-core",
     "@types/node": "^22.20.5",
     "typescript": "^5.9.0",

@@ -7,7 +7,7 @@
 
 # dsh-image-integrity
 
-当前版本 `0.1.6`。
+当前版本 `0.1.7`。
 
 **Is that panel reused — duplicated in place, or pasted mirrored from another figure?**
 
@@ -67,7 +67,7 @@ How it works: decode PNG → luma → 16×16 blocks → mean-threshold bit patte
 
 | | |
 |---|---|
-| DeepSeek Harness | **`dsh-v0.2.3-alpha.4`** (verified 2026-12-05); peer `>=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0-0` |
+| DeepSeek Harness | **`dsh-v0.3.0-alpha.1`** (verified 2026-12-12); peer `>=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0-0` |
 | Node | `^22.19.0 \|\| >=24.9.0` (tested `24.22.1`), ESM only |
 | Peers | `@perrylink/dsh-research-core ^0.1.0`, `@deepseek-ai/cordis ^4.0.5-alpha.1`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery ^3.18.5-alpha.1` |
 | Runtime dependencies | **zero** (PNG via `node:zlib`) |
