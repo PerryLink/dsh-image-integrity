@@ -1,11 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-image-integrity/main/docs/assets/dsh-image-integrity-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-image-integrity/main/docs/assets/dsh-image-integrity-hero-zh-light.webp" width="100%" alt="dsh-image-integrity 配图：冻结的 100 对基准——操纵图像 precision、recall、F1 均为 1.0000，误报率 0.0000，右侧是 TP 50 / FP 0 / TN 50 / FN 0；下方是三类匹配、Markdown + SARIF 报告面，以及「找的是被复用的像素，而不是操纵意图」的边界">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-image-integrity/main/docs/assets/dsh-image-integrity-tool-card-2026-12-13.png" width="100%" alt="dsh-image-integrity 真实工具结果卡片：DeepSeek Harness Web UI 中 image_report 工具调用展开后的输入参数与真实输出">
+
+<sub>icon.png 128×128、44/64 个有纹理块，命中 13 组复用区域与 51 组镜像区域；同一轮先真实调用 image_check。复用像素只是线索，不等同篡改。</sub>
 
 # dsh-image-integrity
+
+当前版本 `0.1.12`。
 
 **这张子图是不是被复用了 —— 原地重复，还是从另一张图镜像粘贴过来？**
 
@@ -97,6 +98,8 @@ dsh --profile <name> --dump-config | grep dsh-image-integrity
 - PNG 解析器对每个 chunk 做边界检查；不支持的格式直接拒绝，不做猜测。
 
 ## 评测
+
+README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-image-integrity-tool-card-2026-12-13.png`：工具的真实输出经 `make-session.mjs` 构造成宿主编校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；本仓无 `samples/quickstart`，输入是按工具 schema/README 构造的最小合法输入，spec 中标注 `input_constructed: true`；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用。
 
 ![dsh-image-integrity 测试套件与基准：23 个测试的真实运行——PNG 解码、重复与镜像块检测、平坦与渐变图的误报控制、挂载契约全部通过——随后是 100 对合成图像的真实基准 stdout：操纵图像 precision、recall、F1 均 1.0000，误报率 0.0000，没有误分类的图对](https://raw.githubusercontent.com/PerryLink/dsh-image-integrity/main/docs/assets/dsh-image-integrity-demo.gif)
 

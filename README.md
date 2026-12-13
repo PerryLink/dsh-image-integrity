@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-image-integrity/main/docs/assets/dsh-image-integrity-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-image-integrity/main/docs/assets/dsh-image-integrity-hero-en-light.webp" width="100%" alt="dsh-image-integrity: the frozen 100-pair benchmark — manipulated precision, recall and F1 all 1.0000, false-positive rate 0.0000, with TP 50 / FP 0 / TN 50 / FN 0 on the right; below it the three match kinds, the Markdown + SARIF report surface and the boundary that this finds reused pixels, not manipulation intent">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-image-integrity/main/docs/assets/dsh-image-integrity-tool-card-2026-12-13.png" width="100%" alt="dsh-image-integrity real tool-result card: the image_report call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real output">
+
+<sub>icon.png is 128×128 with 44/64 textured blocks and yields 13 shared duplicate regions plus 51 shared mirrored regions; the same turn first made a real image_check call. Reused pixels are a clue, not proof of manipulation.</sub>
 
 # dsh-image-integrity
 
-当前版本 `0.1.10`。
+当前版本 `0.1.12`。
 
 **Is that panel reused — duplicated in place, or pasted mirrored from another figure?**
 
@@ -102,6 +101,8 @@ dsh --profile <name> --dump-config | grep dsh-image-integrity
 - PNG parser bounds-checks every chunk; unsupported formats are rejected, not guessed.
 
 ## Evaluation
+
+The README hero is now a **real tool-result-card screenshot**, `docs/assets/dsh-image-integrity-tool-card-2026-12-13.png`: the tool's genuine output was turned by `make-session.mjs` into a host-validated v4 session fixture, rendered by the DSH v0.3.0-rc.1 Web UI in an isolated `DSH_HOME`, and captured with Playwright (2026-12-13; this repository ships no `samples/quickstart`, so the input is the smallest legal input constructed from the tool schema and README and the spec flags it `input_constructed: true`; capture pipeline: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). The generated older hero, flow and demo images stay in `docs/assets/` for external links.
 
 ![dsh-image-integrity test suite and benchmark: a real run of the 23 tests — PNG decoding, duplicate and mirrored block detection, the flat and gradient false-positive controls and the mount contract all pass — followed by the real bench stdout over 100 synthetic pairs: manipulated precision, recall and F1 1.0000, false-positive rate 0.0000, no misclassified pair](https://raw.githubusercontent.com/PerryLink/dsh-image-integrity/main/docs/assets/dsh-image-integrity-demo.gif)
 

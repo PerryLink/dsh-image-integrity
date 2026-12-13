@@ -1,11 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-image-integrity/main/docs/assets/dsh-image-integrity-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-image-integrity/main/docs/assets/dsh-image-integrity-hero-en-light.webp" width="100%" alt="dsh-image-integrity: 100 जोड़ों का फ़्रोज़न बेंचमार्क — manipulated precision, recall और F1 सभी 1.0000, false-positive दर 0.0000, दाईं ओर TP 50 / FP 0 / TN 50 / FN 0; नीचे तीन मैच प्रकार, Markdown + SARIF रिपोर्ट सतह, और यह सीमा कि यह दोबारा इस्तेमाल किए गए पिक्सेल ढूँढता है, हेरफेर का इरादा नहीं">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-image-integrity/main/docs/assets/dsh-image-integrity-tool-card-2026-12-13.png" width="100%" alt="dsh-image-integrity का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में image_report कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और टूल का वास्तविक आउटपुट">
+
+<sub>icon.png 128×128 है, 44/64 टेक्सचर्ड ब्लॉक, और 13 साझा डुप्लिकेट क्षेत्र तथा 51 साझा मिरर क्षेत्र देता है; उसी टर्न में पहले वास्तविक image_check कॉल हुआ। पुनःउपयोग किए पिक्सेल संकेत हैं, हेरफेर का प्रमाण नहीं।</sub>
 
 # dsh-image-integrity
+
+वर्तमान संस्करण `0.1.12`।
 
 **क्या वह पैनल दोबारा इस्तेमाल हुआ है — जगह पर ही डुप्लिकेट, या किसी दूसरी आकृति से दर्पण में चिपकाया गया?**
 
@@ -99,6 +100,8 @@ dsh --profile <name> --dump-config | grep dsh-image-integrity
 - PNG पार्सर हर chunk की सीमाएँ जाँचता है; असमर्थित फ़ॉर्मैट अस्वीकार होते हैं, अनुमान नहीं।
 
 ## मूल्यांकन
+
+README का hero अब **वास्तविक टूल-परिणाम स्क्रीनशॉट** है, `docs/assets/dsh-image-integrity-tool-card-2026-12-13.png`: टूल का वास्तविक आउटपुट `make-session.mjs` से होस्ट द्वारा सत्यापित v4 सत्र fixture बनाया गया, अलग `DSH_HOME` में DSH v0.3.0-rc.1 Web UI ने उसे रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-13; इस रिपॉज़िटरी में `samples/quickstart` नहीं है, इसलिए इनपुट टूल स्कीमा और README से बनाया गया न्यूनतम वैध इनपुट है और spec में `input_constructed: true` के रूप में चिह्नित है; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md))। पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं।
 
 ![dsh-image-integrity टेस्ट सूट और बेंचमार्क: 23 टेस्ट की इलस्ट्रेटिव मॉकअप — PNG डिकोडिंग, डुप्लिकेट और दर्पण ब्लॉक पहचान, सपाट व ग्रेडिएंट छवि के false-positive नियंत्रण और माउंट कॉन्ट्रैक्ट सभी पास — इसके बाद 100 सिंथेटिक जोड़ों पर बेंचमार्क का असली stdout: manipulated precision, recall और F1 1.0000, false-positive दर 0.0000, कोई जोड़ा गलत वर्गीकृत नहीं](https://raw.githubusercontent.com/PerryLink/dsh-image-integrity/main/docs/assets/dsh-image-integrity-demo.gif)
 

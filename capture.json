@@ -1,0 +1,63 @@
+{
+  "schema": "dsh-capture/v1",
+  "repository": "dsh-image-integrity",
+  "storyboard": [
+    "$ node 00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-w/scripts/gen-specs-w.mjs",
+    "$ node 00-live/fleet-2026-12-13/assets/toolview-capture/build-sessions.mjs <DSH_HOME>/sessions fixtures-w/spec-dsh-image-integrity.json"
+  ],
+  "commands": [
+    "node 00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-w/scripts/gen-specs-w.mjs",
+    "node 00-live/fleet-2026-12-13/assets/toolview-capture/build-sessions.mjs <DSH_HOME>/sessions fixtures-w/spec-dsh-image-integrity.json"
+  ],
+  "renderer": "fixtures-w/scripts/gen-specs-w.mjs + fixtures-w/scripts/capture-real-w.mjs (toolview pipeline)",
+  "size": {
+    "hero": "1280x720",
+    "gif": "960x540",
+    "gifSeconds": 4
+  },
+  "illustrative": true,
+  "illustrativeNote": "Images under docs/assets labelled illustrative are mockups rendered from real command output. The hero image is now a REAL tool-result-card screenshot captured by the toolview pipeline (00-live/fleet-2026-12-13/assets/toolview-capture/README.md): a fixture session built from the tool's real output, rendered by the live DSH v0.3.0-rc.1 Web UI and captured with Playwright. Because these repositories ship no samples/quickstart, the fixture input is a constructed minimal legal input flagged input_constructed: true.",
+  "realCaptures": [
+    {
+      "path": "docs/assets/dsh-image-integrity-tool-card-2026-12-13.png",
+      "kind": "tool-result-card",
+      "real": true,
+      "illustrative": false,
+      "input_constructed": true,
+      "dsh_version": "dsh-v0.3.0-rc.1",
+      "captured_at": "2026-12-13T14:02:29.763Z",
+      "viewport": "1440x900",
+      "browser": "Chromium headless 149.0.7827.55 via Playwright 1.61.1 (--no-sandbox)",
+      "session_id": "toolview-image-integrity-20261213",
+      "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-w/toolview-image-integrity-20261213/session.v4.jsonl",
+      "tool": "image_report",
+      "spec_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-w/spec-dsh-image-integrity.json",
+      "session_builder": "make-session.mjs (validate via shipped v4 reader restoreReleasedV4Artifact, then write session.v4.jsonl under an isolated DSH_HOME)",
+      "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-w/scripts/capture-real-w.mjs <token-url-file> toolview-image-integrity-20261213 image_report docs/assets/dsh-image-integrity-tool-card-2026-12-13.png facts.json",
+      "pipeline_doc": "00-live/fleet-2026-12-13/assets/toolview-capture/README.md",
+      "selectors": {
+        "tool_card": "[data-tool=\"image_report\"]",
+        "card_state_ok": "[data-tool=\"image_report\"][data-state=\"ok\"]",
+        "expand_turn_process": "button[data-turn-process]",
+        "expand_tool_group": "button[data-process-activity]",
+        "expand_card": "[data-tool=\"image_report\"] [data-disclosure-row]"
+      },
+      "input_note": "The input is the smallest legal input constructed from the tool schema and README and the spec flags it `input_constructed: true`; the tool output itself is the genuine `render()` text.",
+      "assertions": [
+        "the fixture session declares 2 real tool calls (image_check on the repository's own icon.png → image_report); the capture expands the [data-tool=\"image_report\"] card",
+        "card data-state == \"ok\"; the turn activity group \"tools\" (\"已调用工具\") is expanded",
+        "card innerText contains \"image_report\", the input imageId \"icon.png\" and the real analysis object",
+        "output is the tool's real render() text starting \"# Image integrity check\", with \"**Image:** icon.png · 128×128 · block 16px · 44/64 textured blocks\" and \"**Duplicate regions:** 13 · **mirrored regions:** 51\"",
+        "the output table contains the real matched regions, e.g. \"| horizontal-flip | 0,0 | 112,0 | 1 | 0 |\"",
+        "the same fixture session contains the real image_check summary (\"13 duplicate region(s), 51 mirrored region(s)\")",
+        "zero page errors; viewport 1440x900; PNG ≤ 400 KB"
+      ],
+      "image_sha256": "9fc82c076e7a33bb431c7463d96ae94044e7bf7e936f35117e81e1cbaffe61ca",
+      "image_bytes": 100522,
+      "version": "0.1.12",
+      "alt": "dsh-image-integrity real tool-result card: the image_report call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real output",
+      "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the image_report tool result from a fixture session built with the plugin's real output on the repository's own icon.png — 128×128, 44/64 textured blocks, 13 shared duplicate regions and 51 shared mirrored regions; the same turn first made a real image_check call. Not a mockup."
+    }
+  ],
+  "heroRealCapture": "docs/assets/dsh-image-integrity-tool-card-2026-12-13.png"
+}

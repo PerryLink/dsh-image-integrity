@@ -1,11 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-image-integrity/main/docs/assets/dsh-image-integrity-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-image-integrity/main/docs/assets/dsh-image-integrity-hero-en-light.webp" width="100%" alt="dsh-image-integrity: o benchmark congelado de 100 pares — precision, recall e F1 das imagens manipuladas em 1.0000, taxa de falsos positivos 0.0000, com TP 50 / FP 0 / TN 50 / FN 0 à direita; abaixo, os três tipos de correspondência, a superfície de relatório Markdown + SARIF e o limite de que encontra pixels reutilizados, não intenção de manipulação">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-image-integrity/main/docs/assets/dsh-image-integrity-tool-card-2026-12-13.png" width="100%" alt="Cartão real do resultado de dsh-image-integrity: a chamada image_report expandida na interface web do DeepSeek Harness, com os argumentos de entrada e a saída real">
+
+<sub>icon.png tem 128×128 com 44/64 blocos texturados e produz 13 regiões duplicadas e 51 regiões espelhadas partilhadas; o mesmo turno fez primeiro uma chamada real a image_check. Píxeis reutilizados são uma pista, não prova de manipulação.</sub>
 
 # dsh-image-integrity
+
+Versão atual `0.1.12`.
 
 **Aquele painel foi reutilizado — duplicado no lugar, ou colado espelhado de outra figura?**
 
@@ -100,6 +101,8 @@ dsh --profile <name> --dump-config | grep dsh-image-integrity
 - O parser PNG checa os limites de cada chunk; formatos não suportados são rejeitados, não adivinhados.
 
 ## Avaliação
+
+O hero do README é agora uma **captura real do cartão de resultado da ferramenta**, `docs/assets/dsh-image-integrity-tool-card-2026-12-13.png`: a saída real da ferramenta foi transformada por `make-session.mjs` numa sessão fixture v4 validada pelo host, renderizada pela interface web do DSH v0.3.0-rc.1 num `DSH_HOME` isolado e capturada com Playwright (2026-12-13; este repositório não inclui `samples/quickstart`, pelo que a entrada é a entrada legal mínima construída a partir do esquema da ferramenta e do README, marcada `input_constructed: true` no spec; pipeline de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). Os banners hero antigos gerados, o diagrama de fluxo e as imagens de demonstração permanecem em `docs/assets/` para ligações externas.
 
 ![dsh-image-integrity suíte de testes e benchmark: uma mockup ilustrativo (saída real renderizada) dos 23 testes — decodificação PNG, detecção de blocos duplicados e espelhados, os controles de falsos positivos em imagem plana e em gradiente e o contrato de montagem passam — seguida do stdout real do benchmark sobre 100 pares sintéticos: precision, recall e F1 das imagens manipuladas em 1.0000, taxa de falsos positivos 0.0000, nenhum par classificado errado](https://raw.githubusercontent.com/PerryLink/dsh-image-integrity/main/docs/assets/dsh-image-integrity-demo.gif)
 
