@@ -100,7 +100,7 @@ dsh --profile <name> --dump-config | grep dsh-image-integrity
 
 ## मूल्यांकन
 
-![dsh-image-integrity टेस्ट सूट और बेंचमार्क: 23 टेस्ट की असली रन — PNG डिकोडिंग, डुप्लिकेट और दर्पण ब्लॉक पहचान, सपाट व ग्रेडिएंट छवि के false-positive नियंत्रण और माउंट कॉन्ट्रैक्ट सभी पास — इसके बाद 100 सिंथेटिक जोड़ों पर बेंचमार्क का असली stdout: manipulated precision, recall और F1 1.0000, false-positive दर 0.0000, कोई जोड़ा गलत वर्गीकृत नहीं](https://raw.githubusercontent.com/PerryLink/dsh-image-integrity/main/docs/assets/dsh-image-integrity-demo.gif)
+![dsh-image-integrity टेस्ट सूट और बेंचमार्क: 23 टेस्ट की इलस्ट्रेटिव मॉकअप — PNG डिकोडिंग, डुप्लिकेट और दर्पण ब्लॉक पहचान, सपाट व ग्रेडिएंट छवि के false-positive नियंत्रण और माउंट कॉन्ट्रैक्ट सभी पास — इसके बाद 100 सिंथेटिक जोड़ों पर बेंचमार्क का असली stdout: manipulated precision, recall और F1 1.0000, false-positive दर 0.0000, कोई जोड़ा गलत वर्गीकृत नहीं](https://raw.githubusercontent.com/PerryLink/dsh-image-integrity/main/docs/assets/dsh-image-integrity-demo.gif)
 
 *एनिमेटेड: 2026-11-21 को `pnpm test` का असली आउटपुट और `pnpm run bench:images` का असली stdout (`BENCH_DIR` `dsh-research-bench` चेकआउट की ओर; फ़्रोज़न 100-जोड़ों वाला सिंथेटिक डेटासेट, कोई नेटवर्क नहीं)। पास-मार्कर छोड़े गए हैं क्योंकि टर्मिनल फ़ॉन्ट में वह ग्लिफ़ नहीं है; फ़ाइल नाम, गिनतियाँ और बेंचमार्क पंक्तियाँ शब्दशः हैं।*
 

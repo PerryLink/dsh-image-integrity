@@ -100,6 +100,8 @@ dsh --profile <name> --dump-config | grep dsh-image-integrity
 
 ![dsh-image-integrity 测试套件与基准：23 个测试的真实运行——PNG 解码、重复与镜像块检测、平坦与渐变图的误报控制、挂载契约全部通过——随后是 100 对合成图像的真实基准 stdout：操纵图像 precision、recall、F1 均 1.0000，误报率 0.0000，没有误分类的图对](https://raw.githubusercontent.com/PerryLink/dsh-image-integrity/main/docs/assets/dsh-image-integrity-demo.gif)
 
+*示意渲染（Illustrative mockup）：由真实命令输出渲染的示意帧，不是真实截图。*
+
 *动图是 2026-11-21 真实运行的 `pnpm test` 输出与 `pnpm run bench:images` stdout（`BENCH_DIR` 指向 `dsh-research-bench` 检出；冻结的 100 对合成数据集，不联网）。勾选符号因终端字体没有该字形而省略；文件名、计数与基准行均逐字保留。*
 
 **23 个测试**：PNG 往返、非 PNG / 16 位 / 截断文件拒绝、解压前依据 IHDR 拒绝超像素上限（配置值与默认值）、汉明距离与 NCC 基础函数、重复块检测、水平镜像检测、平坦图与渐变图的误报控制、小图的有效块大小、成对匹配、尺寸不一致时拒绝、runtime（合法 REP 记录、每次比较生成两份快照、路径遍历/JPEG/字节与像素超限拒绝、非法阈值拒绝）、tools（schema、check→report、compare、格式错误的报告、失败分支）、挂载契约（disabled 不挂载任何工具，enabled 注册三个唯一工具）、包契约。

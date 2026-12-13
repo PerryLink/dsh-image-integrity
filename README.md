@@ -7,7 +7,7 @@
 
 # dsh-image-integrity
 
-当前版本 `0.1.9`。
+当前版本 `0.1.10`。
 
 **Is that panel reused — duplicated in place, or pasted mirrored from another figure?**
 
@@ -104,6 +104,8 @@ dsh --profile <name> --dump-config | grep dsh-image-integrity
 ## Evaluation
 
 ![dsh-image-integrity test suite and benchmark: a real run of the 23 tests — PNG decoding, duplicate and mirrored block detection, the flat and gradient false-positive controls and the mount contract all pass — followed by the real bench stdout over 100 synthetic pairs: manipulated precision, recall and F1 1.0000, false-positive rate 0.0000, no misclassified pair](https://raw.githubusercontent.com/PerryLink/dsh-image-integrity/main/docs/assets/dsh-image-integrity-demo.gif)
+
+*Illustrative mockup — frames rendered from the real command output; not a screenshot.*
 
 *Animated: the real `pnpm test` output and the real `pnpm run bench:images` stdout on 2026-11-21 (`BENCH_DIR` naming the `dsh-research-bench` checkout; frozen 100-pair synthetic dataset, no network). The pass markers are omitted because the terminal font has no check-mark glyph; the file names, counts and benchmark rows are verbatim.*
 

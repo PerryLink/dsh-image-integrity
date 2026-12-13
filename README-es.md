@@ -101,7 +101,7 @@ dsh --profile <name> --dump-config | grep dsh-image-integrity
 
 ## Evaluación
 
-![dsh-image-integrity suite de tests y benchmark: una ejecución real de los 23 tests — decodificación PNG, detección de bloques duplicados y espejados, los controles de falsos positivos en imágenes planas y en degradados y el contrato de montaje pasan — seguida del stdout real del benchmark sobre 100 pares sintéticos: precision, recall y F1 de las imágenes manipuladas en 1.0000, tasa de falsos positivos 0.0000, ningún par mal clasificado](https://raw.githubusercontent.com/PerryLink/dsh-image-integrity/main/docs/assets/dsh-image-integrity-demo.gif)
+![dsh-image-integrity suite de tests y benchmark: una mockup ilustrativo (salida real renderizada) de los 23 tests — decodificación PNG, detección de bloques duplicados y espejados, los controles de falsos positivos en imágenes planas y en degradados y el contrato de montaje pasan — seguida del stdout real del benchmark sobre 100 pares sintéticos: precision, recall y F1 de las imágenes manipuladas en 1.0000, tasa de falsos positivos 0.0000, ningún par mal clasificado](https://raw.githubusercontent.com/PerryLink/dsh-image-integrity/main/docs/assets/dsh-image-integrity-demo.gif)
 
 *Animado: la salida real de `pnpm test` y el stdout real de `pnpm run bench:images` el 2026-11-21 (`BENCH_DIR` apuntando al checkout de `dsh-research-bench`; conjunto sintético congelado de 100 pares, sin red). Las marcas de aprobado se omiten porque la fuente del terminal no tiene ese glifo; los nombres de archivo, los conteos y las filas del benchmark son literales.*
 
