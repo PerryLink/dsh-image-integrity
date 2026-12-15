@@ -117,6 +117,13 @@ describe('tools', () => {
     expect(failure.error.code).toBe('INVALID_INPUT')
   })
 
+  it('uses explicit ids for a pair report', async () => {
+    const compare = (await makeImageCompareTool(runtime()).execute({ pathA: 'a.png', pathB: 'b.png' }, EXEC)) as { ok: true; analysis: unknown }
+    const report = (await makeImageReportTool().execute({ analysis: compare.analysis, imageIdA: 'fig-A.png', imageIdB: 'fig-B.png' }, EXEC)) as { ok: true; markdown: string }
+    expect(report.markdown).toContain('**A:** fig-A.png')
+    expect(report.markdown).toContain('**B:** fig-B.png')
+  })
+
   it('image_report rejects a malformed analysis instead of throwing', async () => {
     const value = (await makeImageReportTool().execute({ analysis: {} }, EXEC)) as { ok: false; error: { code: string } }
     expect(value.ok).toBe(false)

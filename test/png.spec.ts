@@ -65,4 +65,11 @@ describe('png', () => {
       expect((error as PngError).code).toBe('TOO_LARGE')
     }
   })
+
+  it('rejects a chunk whose CRC does not match', () => {
+    const png = encodeGreyPng(pattern(8, 8), 8, 8)
+    const idat = png.indexOf('IDAT')
+    png[idat + 4] = png[idat + 4]! ^ 0xff
+    expect(() => decodePng(png)).toThrow(/CRC/u)
+  })
 })

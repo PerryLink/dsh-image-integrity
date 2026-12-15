@@ -68,10 +68,16 @@ interface Block {
   /** Variance left after removing the best-fit plane; a perfect ramp has ~0. */
   readonly residual: number
   readonly bits: Uint8Array
+  /** Set-bit counts for disjoint 32-bit groups (mirror-aware lower bound). */
+  readonly groupOnes: Uint8Array
   /** Bit pattern of the horizontally mirrored block. */
   readonly horizontalBits: Uint8Array
+  /** Set-bit counts for the horizontally mirrored pattern. */
+  readonly horizontalGroupOnes: Uint8Array
   /** Bit pattern of the vertically mirrored block. */
   readonly verticalBits: Uint8Array
+  /** Set-bit counts for the vertically mirrored pattern. */
+  readonly verticalGroupOnes: Uint8Array
   readonly values: Float64Array
 }
 
@@ -103,6 +109,97 @@ export function hamming(left: Uint8Array, right: Uint8Array, limit = Number.POSI
     if (distance > limit) return distance
   }
   return distance
+}
+
+/**
+ * Per-group set-bit counts used as an exact lower bound for Hamming distance.
+ * Within each disjoint group, Hamming >= |popcount(left)-popcount(right)|; the
+ * sum over groups can therefore prune pairs without changing any result.
+ * @param bits - mean-threshold bits.
+ * @returns set-bit counts for groups of up to 32 bits (4 bytes).
+ */
+function groupOnesOf(bits: Uint8Array): Uint8Array {
+  const groups = Math.ceil(bits.length / 4)
+  const counts = new Uint8Array(groups)
+  for (let group = 0; group < groups; group += 1) {
+    let ones = 0
+    for (let offset = group * 4; offset < Math.min(bits.length, group * 4 + 4); offset += 1) {
+      let value = bits[offset]!
+      while (value !== 0) {
+        ones += value & 1
+        value >>>= 1
+      }
+    }
+    counts[group] = ones
+  }
+  return counts
+}
+
+/** True when the group-popcount lower bound alone exceeds the Hamming limit. */
+function cannotMatch(left: Uint8Array, right: Uint8Array, limit: number): boolean {
+  let lowerBound = 0
+  for (let group = 0; group < left.length; group += 1) {
+    lowerBound += Math.abs(left[group]! - right[group]!)
+    if (lowerBound > limit) return true
+  }
+  return false
+}
+
+/** Extract one up-to-32-bit group key from a bit pattern. */
+function groupKey(bits: Uint8Array, group: number): number {
+  let key = 0
+  const start = group * 4
+  const end = Math.min(bits.length, start + 4)
+  for (let offset = start; offset < end; offset += 1) key |= bits[offset]! << (8 * (offset - start))
+  return key >>> 0
+}
+
+/** Byte-level pattern index used to prune pairs with an exact pigeonhole bound. */
+interface PatternIndex {
+  readonly groups: number
+  readonly direct: Array<Map<number, number[]>>
+  readonly horizontal: Array<Map<number, number[]>>
+  readonly vertical: Array<Map<number, number[]>>
+}
+
+/** Build group-key buckets for direct, horizontal and vertical patterns. */
+function buildPatternIndex(blocks: Block[]): PatternIndex {
+  const bitsLength = blocks[0]?.bits.length ?? 0
+  const groups = Math.ceil(bitsLength / 4)
+  const direct = Array.from({ length: groups }, () => new Map<number, number[]>())
+  const horizontal = Array.from({ length: groups }, () => new Map<number, number[]>())
+  const vertical = Array.from({ length: groups }, () => new Map<number, number[]>())
+  const push = (maps: Array<Map<number, number[]>>, group: number, key: number, index: number): void => {
+    const bucket = maps[group]!.get(key)
+    if (bucket === undefined) maps[group]!.set(key, [index])
+    else bucket.push(index)
+  }
+  for (let index = 0; index < blocks.length; index += 1) {
+    const block = blocks[index]!
+    for (let group = 0; group < groups; group += 1) {
+      push(direct, group, groupKey(block.bits, group), index)
+      push(horizontal, group, groupKey(block.horizontalBits, group), index)
+      push(vertical, group, groupKey(block.verticalBits, group), index)
+    }
+  }
+  return { groups, direct, horizontal, vertical }
+}
+
+/**
+ * Candidate indices whose direct or mirrored pattern shares a group with the
+ * probe. When groups > maxShiftBits, every Hamming-near pair shares at least
+ * one unchanged group (pigeonhole), so this is lossless.
+ */
+function candidateIndices(index: PatternIndex, probe: Uint8Array): number[] {
+  const candidates = new Set<number>()
+  for (let group = 0; group < index.groups; group += 1) {
+    const key = groupKey(probe, group)
+    for (const maps of [index.direct, index.horizontal, index.vertical]) {
+      const bucket = maps[group]!.get(key)
+      if (bucket !== undefined) for (const item of bucket) candidates.add(item)
+    }
+  }
+  return [...candidates].sort((left, right) => left - right)
 }
 
 /** Zero-mean NCC of two equal-length vectors. */
@@ -204,6 +301,8 @@ function blocksOf(image: RgbaImage, options: Required<ImageOptions>): Block[] {
       }
       residual /= values.length
       const bits = bitsOf(values)
+      const horizontalBits = bitsOf(mirror(values, size, 'horizontal'))
+      const verticalBits = bitsOf(mirror(values, size, 'vertical'))
       blocks.push({
         x: column * size,
         y: row * size,
@@ -211,8 +310,11 @@ function blocksOf(image: RgbaImage, options: Required<ImageOptions>): Block[] {
         variance,
         residual,
         bits,
-        horizontalBits: bitsOf(mirror(values, size, 'horizontal')),
-        verticalBits: bitsOf(mirror(values, size, 'vertical')),
+        groupOnes: groupOnesOf(bits),
+        horizontalBits,
+        horizontalGroupOnes: groupOnesOf(horizontalBits),
+        verticalBits,
+        verticalGroupOnes: groupOnesOf(verticalBits),
         values,
       })
     }
@@ -220,21 +322,21 @@ function blocksOf(image: RgbaImage, options: Required<ImageOptions>): Block[] {
   return blocks
 }
 
-/** True when two blocks are neighbours (diagonal included). */
-function adjacent(left: Block, right: Block): boolean {
-  const side = Math.round(Math.sqrt(left.values.length))
-  return Math.abs(left.x - right.x) <= side && Math.abs(left.y - right.y) <= side
-}
-
 /** Best match kind for a pair, if any. */
 function classify(left: Block, right: Block, size: number, options: Required<ImageOptions>): RegionMatch | undefined {
-  const directDistance = hamming(left.bits, right.bits, options.maxShiftBits)
-  if (directDistance <= options.maxShiftBits && ncc(left.values, right.values) >= options.nccThreshold) {
-    return { kind: 'duplicate', a: { x: left.x, y: left.y, block: size }, b: { x: right.x, y: right.y, block: size }, hamming: directDistance, ncc: Number(ncc(left.values, right.values).toFixed(4)) }
+  // Group-popcount bounds are exact Hamming lower bounds, so this cheap filter
+  // cannot hide a real match (mirrored patterns keep their own counts).
+  const directDistance = cannotMatch(left.groupOnes, right.groupOnes, options.maxShiftBits) ? options.maxShiftBits + 1 : hamming(left.bits, right.bits, options.maxShiftBits)
+  if (directDistance <= options.maxShiftBits) {
+    const correlation = ncc(left.values, right.values)
+    if (correlation >= options.nccThreshold) {
+      return { kind: 'duplicate', a: { x: left.x, y: left.y, block: size }, b: { x: right.x, y: right.y, block: size }, hamming: directDistance, ncc: Number(correlation.toFixed(4)) }
+    }
   }
   for (const axis of ['horizontal', 'vertical'] as const) {
     const mirrorBits = axis === 'horizontal' ? right.horizontalBits : right.verticalBits
-    const distance = hamming(left.bits, mirrorBits, options.maxShiftBits)
+    const mirrorGroups = axis === 'horizontal' ? right.horizontalGroupOnes : right.verticalGroupOnes
+    const distance = cannotMatch(left.groupOnes, mirrorGroups, options.maxShiftBits) ? options.maxShiftBits + 1 : hamming(left.bits, mirrorBits, options.maxShiftBits)
     if (distance <= options.maxShiftBits) {
       const mirrored = mirror(right.values, size, axis)
       if (ncc(left.values, mirrored) >= options.nccThreshold) {
@@ -277,14 +379,14 @@ export function resolveImageOptions(options: ImageOptions = {}): Required<ImageO
   return { blockSize, maxShiftBits, minVariance, nccThreshold }
 }
 
-/** Deduplicate A↔B matches. */
-function dedupe(matches: RegionMatch[]): RegionMatch[] {
+/** Deduplicate A↔B matches; single-image pairs are symmetric, cross-image pairs are not. */
+function dedupe(matches: RegionMatch[], crossImage = false): RegionMatch[] {
   const seen = new Set<string>()
   const result: RegionMatch[] = []
   for (const match of matches) {
     const left = `${match.a.x},${match.a.y}`
     const right = `${match.b.x},${match.b.y}`
-    const key = [match.kind, left, right].sort().join('|')
+    const key = crossImage ? [match.kind, left, right].join('|') : [match.kind, left, right].sort().join('|')
     if (seen.has(key)) continue
     seen.add(key)
     result.push(match)
@@ -303,13 +405,25 @@ export function analyzeImage(image: RgbaImage, options: ImageOptions = {}): Imag
   const size = Math.min(resolved.blockSize, image.width, image.height)
   const blocks = blocksOf(image, resolved).filter(block => block.variance >= resolved.minVariance && block.residual >= resolved.minVariance)
   const matches: RegionMatch[] = []
-  for (let left = 0; left < blocks.length; left += 1) {
-    for (let right = left + 1; right < blocks.length; right += 1) {
+  const groups = Math.ceil((blocks[0]?.bits.length ?? 0) / 4)
+  if (groups > resolved.maxShiftBits) {
+    const index = buildPatternIndex(blocks)
+    for (let left = 0; left < blocks.length; left += 1) {
       const first = blocks[left]!
-      const second = blocks[right]!
-      if (adjacent(first, second)) continue
-      const match = classify(first, second, size, resolved)
-      if (match !== undefined) matches.push(match)
+      for (const right of candidateIndices(index, first.bits)) {
+        if (right <= left) continue
+        const match = classify(first, blocks[right]!, size, resolved)
+        if (match !== undefined) matches.push(match)
+      }
+    }
+  } else {
+    for (let left = 0; left < blocks.length; left += 1) {
+      for (let right = left + 1; right < blocks.length; right += 1) {
+        const first = blocks[left]!
+        const second = blocks[right]!
+        const match = classify(first, second, size, resolved)
+        if (match !== undefined) matches.push(match)
+      }
     }
   }
   const unique = dedupe(matches)
@@ -353,13 +467,24 @@ export function compareImages(left: RgbaImage, right: RgbaImage, options: ImageO
   const leftBlocks = blocksOf(left, resolved).filter(block => block.variance >= resolved.minVariance && block.residual >= resolved.minVariance)
   const rightBlocks = blocksOf(right, resolved).filter(block => block.variance >= resolved.minVariance && block.residual >= resolved.minVariance)
   const matches: RegionMatch[] = []
-  for (const first of leftBlocks) {
-    for (const second of rightBlocks) {
-      const match = classify(first, second, size, resolved)
-      if (match !== undefined) matches.push(match)
+  const groups = Math.ceil((rightBlocks[0]?.bits.length ?? 0) / 4)
+  if (groups > resolved.maxShiftBits && rightBlocks.length > 0) {
+    const index = buildPatternIndex(rightBlocks)
+    for (const first of leftBlocks) {
+      for (const rightIndex of candidateIndices(index, first.bits)) {
+        const match = classify(first, rightBlocks[rightIndex]!, size, resolved)
+        if (match !== undefined) matches.push(match)
+      }
+    }
+  } else {
+    for (const first of leftBlocks) {
+      for (const second of rightBlocks) {
+        const match = classify(first, second, size, resolved)
+        if (match !== undefined) matches.push(match)
+      }
     }
   }
-  const unique = dedupe(matches)
+  const unique = dedupe(matches, true)
   return {
     a: { width: left.width, height: left.height },
     b: { width: right.width, height: right.height },

@@ -78,6 +78,14 @@ describe('single image', () => {
     expect(result.blocks).toBe(1)
     expect(result.considered).toBe(1)
   })
+
+  it('finds a duplicated block immediately next to its source', () => {
+    const pixels = new Uint8Array(32 * 16)
+    stamp(pixels, 32, 0, 0)
+    stamp(pixels, 32, 16, 0)
+    const result = analyzeImage(imageOf(pixels, 32, 16))
+    expect(result.duplicatePairs).toBeGreaterThanOrEqual(1)
+  })
 })
 
 describe('pair', () => {
@@ -88,6 +96,24 @@ describe('pair', () => {
     stamp(b, 64, 16, 16)
     const result = compareImages(imageOf(a, 64, 64), imageOf(b, 64, 64))
     expect(result.duplicatePairs).toBeGreaterThanOrEqual(1)
+  })
+
+  it('keeps both directions when two images swap their duplicated panels', () => {
+    const width = 64
+    const height = 32
+    const fill = (pixels: Uint8Array, seed: number, originX: number): void => {
+      for (let y = 0; y < SIDE; y += 1) {
+        for (let x = 0; x < SIDE; x += 1) pixels[y * width + originX + x] = (x * 11 + y * 17 + seed * 53 + ((x * y) >> 1)) % 251
+      }
+    }
+    const a = new Uint8Array(width * height)
+    const b = new Uint8Array(width * height)
+    fill(a, 1, 0)
+    fill(a, 2, SIDE)
+    fill(b, 2, 0)
+    fill(b, 1, SIDE)
+    const result = compareImages(imageOf(a, width, height), imageOf(b, width, height))
+    expect(result.duplicatePairs).toBeGreaterThanOrEqual(2)
   })
 
   it('refuses a dimension mismatch instead of guessing', () => {

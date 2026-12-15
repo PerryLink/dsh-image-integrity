@@ -50,6 +50,8 @@ export function makeImageReportTool() {
     parameters: {
       analysis: { type: 'json', required: true, description: 'The `analysis` object from image_check.' },
       imageId: { type: 'string', description: 'Image id for the heading.' },
+      imageIdA: { type: 'string', description: 'Label for image A in a pair report.' },
+      imageIdB: { type: 'string', description: 'Label for image B in a pair report.' },
     },
     output: {
       schema: OUTPUT_SCHEMA,
@@ -60,7 +62,7 @@ export function makeImageReportTool() {
       },
     },
     async execute(args: unknown) {
-      const request = args as { analysis?: unknown; imageId?: unknown }
+      const request = args as { analysis?: unknown; imageId?: unknown; imageIdA?: unknown; imageIdB?: unknown }
       const analysis = request.analysis
       if (!isRecord(analysis) || !Array.isArray(analysis['matches']) || !Array.isArray(analysis['warnings'])
         || typeof analysis['duplicatePairs'] !== 'number' || typeof analysis['flippedPairs'] !== 'number') {
@@ -71,6 +73,12 @@ export function makeImageReportTool() {
       }
       if (request.imageId !== undefined && typeof request.imageId !== 'string') {
         return { ok: false as const, error: { code: 'INVALID_INPUT', message: 'imageId must be a string' } }
+      }
+      if (request.imageIdA !== undefined && typeof request.imageIdA !== 'string') {
+        return { ok: false as const, error: { code: 'INVALID_INPUT', message: 'imageIdA must be a string' } }
+      }
+      if (request.imageIdB !== undefined && typeof request.imageIdB !== 'string') {
+        return { ok: false as const, error: { code: 'INVALID_INPUT', message: 'imageIdB must be a string' } }
       }
       const a = analysis['a']
       const b = analysis['b']
@@ -84,7 +92,14 @@ export function makeImageReportTool() {
         || typeof analysis['blockSize'] !== 'number' || typeof analysis['considered'] !== 'number' || typeof analysis['blocks'] !== 'number') {
         return { ok: false as const, error: { code: 'INVALID_INPUT', message: 'analysis must be a single-image or pair analysis' } }
       }
-      const markdown = isPair ? renderPairMarkdown(analysis as unknown as PairAnalysis) : renderImageMarkdown(analysis as unknown as ImageAnalysis, request.imageId)
+      const pairIds: { a?: string; b?: string } = {}
+      const aId = request.imageIdA ?? request.imageId
+      const bId = request.imageIdB ?? request.imageId
+      if (aId !== undefined) pairIds.a = aId
+      if (bId !== undefined) pairIds.b = bId
+      const markdown = isPair
+        ? renderPairMarkdown(analysis as unknown as PairAnalysis, pairIds)
+        : renderImageMarkdown(analysis as unknown as ImageAnalysis, request.imageId)
       return { ok: true as const, markdown, sarif: renderSarif(analysis as unknown as ImageAnalysis, VERSION) as never }
     },
   })

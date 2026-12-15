@@ -160,6 +160,9 @@ export function decodePng(data: Uint8Array, options: DecodePngOptions = {}): Rgb
     const start = offset + 8
     const end = start + length
     if (end + 4 > data.length) throw new PngError('TRUNCATED', `chunk ${type} is truncated`)
+    if (crc32(data.subarray(offset + 4, end)) !== u32(data, end)) {
+      throw new PngError('BAD_CHUNK', `chunk ${type} has an invalid CRC`)
+    }
     const body = data.subarray(start, end)
     if (type === 'IDAT') idat.push(body)
     if (type === 'IEND') {
