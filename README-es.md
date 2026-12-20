@@ -6,7 +6,7 @@
 
 # dsh-image-integrity
 
-Versión actual `0.1.14`.
+Versión actual `0.1.15`.
 
 **¿Ese panel está reutilizado — duplicado en el sitio, o pegado espejado desde otra figura?**
 
