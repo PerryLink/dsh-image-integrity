@@ -6,7 +6,7 @@
 
 # dsh-image-integrity
 
-当前版本 `0.1.15`。
+当前版本 `0.1.16`。
 
 **Is that panel reused — duplicated in place, or pasted mirrored from another figure?**
 

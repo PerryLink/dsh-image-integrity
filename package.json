@@ -1,6 +1,6 @@
 {
   "name": "dsh-image-integrity",
-  "version": "0.1.15",
+  "version": "0.1.16",
   "description": "Image integrity checks for DeepSeek Harness: zero-dependency 8-bit PNG decoding with block fingerprints and NCC confirmation to detect duplicated or mirrored regions within or across figures, plus REP evidence and Markdown/SARIF reports. Flags reused pixels only.",
   "author": "PerryLink contributors",
   "repository": {
