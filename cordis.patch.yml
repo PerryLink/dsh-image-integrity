@@ -3,7 +3,7 @@
 # Every key below is a Config field (Schemastery schema); invalid values fail the
 # profile load loudly. Analysis is local; nothing is uploaded.
 - insert:
-    - id: dsh-image-integrity
+    - id: perrylink-image-integrity
       name: dsh-image-integrity
       config:
         enabled: true
