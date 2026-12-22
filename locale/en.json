@@ -1,6 +1,7 @@
 {
   "meta": {
-    "title": "Image Integrity",
-    "description": "Is that panel reused — duplicated in place, or pasted mirrored from another figure?"
+    "title": "Image Integrity Check",
+    "description": "Zero-dependency 8-bit PNG decoding and mean-threshold block fingerprinting with zero-mean NCC confirmation to detect duplicated or mirrored regions within or across figures, exporting REP v1 evidence and Markdown/SARIF reports.",
+    "detail": "Provides offline image_check, image_compare, and image_report tools that skip flat and near-plane gradient blocks and report exact coordinates, Hamming distance, and NCC."
   }
 }

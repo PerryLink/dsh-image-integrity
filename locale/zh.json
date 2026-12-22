@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "图像完整性核对",
-    "description": "这张子图是不是被复用了——原地重复，还是从另一张图镜像粘贴过来？零依赖 PNG 解码、带 NCC 确认的均值阈值块指纹、重复/镜像区域报告与 SARIF。"
+    "description": "零依赖 8-bit PNG 解码与均值阈值块指纹检测，结合零均值 NCC 确认识别图内或跨图重复与镜像复用区域，并输出 REP v1 证据与 Markdown/SARIF 2.1.0 报告。",
+    "detail": "提供 image_check、image_compare 与 image_report 三个离线工具，自动跳过平坦或近平面渐变块并输出精确像素坐标、汉明距离与 NCC 分数。"
   }
 }
