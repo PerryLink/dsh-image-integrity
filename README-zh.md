@@ -6,7 +6,7 @@
 
 # dsh-image-integrity
 
-当前版本 `0.1.16`。
+当前版本 `0.1.17`。
 
 **这张子图是不是被复用了 —— 原地重复，还是从另一张图镜像粘贴过来？**
 
@@ -68,11 +68,11 @@
 |---|---|
 | DeepSeek Harness | **`dsh-v0.3.0-rc.4`**（2026-12-18 实测）；peer `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0` |
 | Node | `^22.19.0 \|\| >=24.9.0`（实测 `24.22.1`），仅 ESM |
-| Peer 依赖 | `@perrylink/dsh-research-core ^0.1.0`、`@deepseek-ai/cordis ^4.0.5-alpha.1 \|\| ~4.2.0-alpha.3`、`@deepseek-ai/dsh-tools`、`@deepseek-ai/schemastery ^3.18.5-alpha.1 \|\| ~3.20.0-alpha.3` |
+| Peer 依赖 | `dsh-research-core ^0.1.0`、`@deepseek-ai/cordis ^4.0.5-alpha.1 \|\| ~4.2.0-alpha.3`、`@deepseek-ai/dsh-tools`、`@deepseek-ai/schemastery ^3.18.5-alpha.1 \|\| ~3.20.0-alpha.3` |
 | 运行时依赖 | **零**（PNG 解码通过 `node:zlib`） |
 
 ```sh
-dsh plugin --profile <name> add @perrylink/dsh-research-core dsh-image-integrity
+dsh plugin --profile <name> add dsh-research-core dsh-image-integrity
 dsh --profile <name> --dump-config | grep dsh-image-integrity
 ```
 

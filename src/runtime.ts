@@ -17,7 +17,7 @@ import {
   type Evidence,
   type ResearchRecord,
   type Snapshot,
-} from '@perrylink/dsh-research-core'
+} from 'dsh-research-core'
 import type { ResolvedConfig } from './config.ts'
 import { analyzeImage, compareImages, resolveImageOptions, type ImageAnalysis, type ImageOptions, type PairAnalysis } from './analyze.ts'
 import { decodePng, PngError, type RgbaImage } from './png.ts'

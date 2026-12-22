@@ -6,7 +6,7 @@
 
 # dsh-image-integrity
 
-Versão atual `0.1.16`.
+Versão atual `0.1.17`.
 
 **Aquele painel foi reutilizado — duplicado no lugar, ou colado espelhado de outra figura?**
 
@@ -68,11 +68,11 @@ Como funciona: decodificar PNG → luma → blocos de 16×16 → padrão de bits
 |---|---|
 | DeepSeek Harness | **`dsh-v0.3.0-rc.4`** (verificado em 2026-12-18); peer `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0` |
 | Node | `^22.19.0 \|\| >=24.9.0` (testado em `24.22.1`), apenas ESM |
-| Peers | `@perrylink/dsh-research-core ^0.1.0`, `@deepseek-ai/cordis ^4.0.5-alpha.1 \|\| ~4.2.0-alpha.3`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery ^3.18.5-alpha.1 \|\| ~3.20.0-alpha.3` |
+| Peers | `dsh-research-core ^0.1.0`, `@deepseek-ai/cordis ^4.0.5-alpha.1 \|\| ~4.2.0-alpha.3`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery ^3.18.5-alpha.1 \|\| ~3.20.0-alpha.3` |
 | Dependências de runtime | **zero** (PNG via `node:zlib`) |
 
 ```sh
-dsh plugin --profile <name> add @perrylink/dsh-research-core dsh-image-integrity
+dsh plugin --profile <name> add dsh-research-core dsh-image-integrity
 dsh --profile <name> --dump-config | grep dsh-image-integrity
 ```
 
