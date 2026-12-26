@@ -26,7 +26,7 @@
 dsh plugin --profile <name> add dsh-research-core dsh-image-integrity
 ```
 
-使用 `image_check` 扫描单张 PNG 内部的重复或镜像块，使用 `image_compare` 比对两张同尺寸 PNG，再通过 `image_report` 生成 Markdown 与 SARIF 2.1.0 报告。
+安装后在对话中直接试一句：`用 image_check 扫描 ./fig1.png 是否存在重复或镜像像素块，并用 image_report 输出 Markdown 报告`。需要比对两张同尺寸 PNG 时可调用 `image_compare`。
 
 ## 核心能力
 

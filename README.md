@@ -26,7 +26,7 @@ Install `dsh-research-core` and `dsh-image-integrity` into your DeepSeek Harness
 dsh plugin --profile <name> add dsh-research-core dsh-image-integrity
 ```
 
-Run `image_check` to scan a single PNG for internal duplicates or mirrors, `image_compare` to compare two equal-sized PNGs, and `image_report` to format findings into Markdown and SARIF 2.1.0.
+Try a first prompt in chat: `Run image_check on ./fig1.png to screen for duplicated or mirrored regions and format the findings with image_report`. Use `image_compare` when comparing two equal-sized PNGs.
 
 ## Core Capabilities
 
