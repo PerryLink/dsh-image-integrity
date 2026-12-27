@@ -71,7 +71,7 @@ All threshold defaults (`blockSize`, `maxShiftBits`, `minVariance`, `nccThreshol
 ## Compatibility
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.4.0-rc.1` · Node.js `>=24.9.0 <25` · OS: Windows / macOS / Linux · License: Apache-2.0
+DeepSeek Harness `>=0.4.0-rc.1` · Node.js `>=24.9.0 <25 || >=26.13.1` · OS: Windows / macOS / Linux · License: Apache-2.0
 <!-- automd:compat -->
 
 ## Extensions & Advanced Usage
