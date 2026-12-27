@@ -32,6 +32,7 @@ export function makeImageCompareTool(runtime: ImageRuntime) {
       '',
       'Both images must have identical dimensions — no resize or alignment is attempted, so a dimension mismatch is reported rather than guessed. Shared blocks can be legitimate (same control, same background texture).',
     ].join('\n'),
+    isConcurrencySafe: (args: unknown) => (args as { persist?: boolean } | undefined)?.persist === false,
     parameters: {
       pathA: { type: 'string', required: true, description: 'Workspace-relative PNG path (A).' },
       pathB: { type: 'string', required: true, description: 'Workspace-relative PNG path (B).' },
@@ -49,7 +50,8 @@ export function makeImageCompareTool(runtime: ImageRuntime) {
         return [{ type: 'text', text: `image_compare: ${result.analysis.duplicatePairs} shared duplicate region(s), ${result.analysis.flippedPairs} shared mirrored region(s)` }]
       },
     },
-    async execute(args: unknown) {
+    async execute(args: unknown, exec?: { signal?: AbortSignal }) {
+      if (exec?.signal?.aborted) return { ok: false as const, error: { code: 'ABORTED', message: 'image_compare aborted' } }
       const request = args as { pathA?: string; pathB?: string; persist?: boolean; blockSize?: number; maxShiftBits?: number; minVariance?: number; nccThreshold?: number }
       try {
         const result = await runtime.compare({

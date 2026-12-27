@@ -34,6 +34,7 @@ export function makeImageCheckTool(runtime: ImageRuntime) {
       '',
       'This finds reused pixels, not manipulation intent: repeated controls, scale bars and icons are legitimate. JPEG is not decoded (documented limitation).',
     ].join('\n'),
+    isConcurrencySafe: (args: unknown) => (args as { persist?: boolean } | undefined)?.persist === false,
     parameters: {
       path: { type: 'string', required: true, description: 'Workspace-relative PNG path.' },
       persist: { type: 'boolean', description: 'Store the image as REP evidence + record (default true).' },
@@ -50,7 +51,8 @@ export function makeImageCheckTool(runtime: ImageRuntime) {
         return [{ type: 'text', text: `image_check: ${result.analysis.duplicatePairs} duplicate region(s), ${result.analysis.flippedPairs} mirrored region(s)` }]
       },
     },
-    async execute(args: unknown) {
+    async execute(args: unknown, exec?: { signal?: AbortSignal }) {
+      if (exec?.signal?.aborted) return { ok: false as const, error: { code: 'ABORTED', message: 'image_check aborted' } }
       const request = args as { path?: string; persist?: boolean; blockSize?: number; maxShiftBits?: number; minVariance?: number; nccThreshold?: number }
       try {
         const result = await runtime.check({

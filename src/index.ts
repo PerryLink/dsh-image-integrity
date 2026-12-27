@@ -43,16 +43,27 @@ export { makeImageReportTool } from './tools/image-report.ts'
  * @param config - raw plugin config.
  */
 export function apply(ctx: Context, config: ConfigShape): void {
+  if ((ctx as { fiber?: { signal?: AbortSignal } }).fiber?.signal?.aborted) return
   const resolved = resolveConfig(config)
   const logger = ctx.logger('image-integrity')
   if (!resolved.enabled) {
     logger.info('disabled: enabled is false — no tools are mounted')
     return
   }
-  const service = ctx.get('researchEvidence') as EvidencePort | undefined
-  const runtime = new ImageRuntime({ config: resolved, ...(service === undefined ? {} : { service }) })
-  if (service === undefined) {
+  const initialService = ctx.get('researchEvidence') as EvidencePort | undefined
+  const runtime = new ImageRuntime({ config: resolved, ...(initialService === undefined ? {} : { service: initialService }) })
+  if (initialService === undefined) {
     logger.info(`ctx.researchEvidence is not mounted; using a local core store under ${resolved.root}`)
+  }
+  if (typeof ctx.inject === 'function') {
+    ctx.inject(['researchEvidence'], (scope) => {
+      const bound = scope.get('researchEvidence') as EvidencePort | undefined
+      if (bound === undefined) return
+      runtime.setService(bound)
+      scope.effect(() => () => {
+        runtime.setService(undefined)
+      }, 'image-integrity: researchEvidence binding')
+    })
   }
   ctx.effect(() => ctx.tools.register(makeImageCheckTool(runtime)), 'image-integrity: image_check tool')
   ctx.effect(() => ctx.tools.register(makeImageCompareTool(runtime)), 'image-integrity: image_compare tool')

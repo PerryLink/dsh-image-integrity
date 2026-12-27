@@ -47,6 +47,7 @@ export function makeImageReportTool() {
       '',
       'Every matched region becomes a SARIF warning with its coordinates and scores. The report repeats that reused pixels are not proof of manipulation.',
     ].join('\n'),
+    isConcurrencySafe: () => true,
     parameters: {
       analysis: { type: 'json', required: true, description: 'The `analysis` object from image_check.' },
       imageId: { type: 'string', description: 'Image id for the heading.' },
@@ -61,7 +62,8 @@ export function makeImageReportTool() {
         return [{ type: 'text', text: result.markdown }]
       },
     },
-    async execute(args: unknown) {
+    async execute(args: unknown, exec?: { signal?: AbortSignal }) {
+      if (exec?.signal?.aborted) return { ok: false as const, error: { code: 'ABORTED', message: 'image_report aborted' } }
       const request = args as { analysis?: unknown; imageId?: unknown; imageIdA?: unknown; imageIdB?: unknown }
       const analysis = request.analysis
       if (!isRecord(analysis) || !Array.isArray(analysis['matches']) || !Array.isArray(analysis['warnings'])
