@@ -4,9 +4,7 @@
 
 **Zero-dependency 8-bit PNG figure integrity checks for DeepSeek Harness: detects duplicated or mirrored pixel blocks with NCC confirmation, REP v1 evidence, and SARIF 2.1.0 reports.**
 
-[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-brightgreen.svg)]()
-
-[简体中文](README-zh.md)
+[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![Node](https://img.shields.io/badge/node-%5E24.22.3%20%7C%7C%20%3E%3D26.13.1-339933?style=flat-square&labelColor=2B3245)]()
 
 ![dsh-image-integrity real tool-result card in DeepSeek Harness Web UI](docs/assets/dsh-image-integrity-tool-card-2026-12-13.png)
 
@@ -15,9 +13,9 @@
 <!-- /automd:npm-downloads -->
 
 
-### 装完后第一句试试
+### Try This First
 
-> 使用 dsh-image-integrity 对当前工作区执行一次快速检查并输出结构化摘要。
+> Run `image_check` on `./fig1.png` to screen for duplicated or mirrored regions and format the findings with `image_report`.
 
 ## Overview
 
@@ -71,8 +69,8 @@ All threshold defaults (`blockSize`, `maxShiftBits`, `minVariance`, `nccThreshol
 ## Compatibility
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.4.0-rc.1` · Node.js `>=24.9.0 <25 || >=26.13.1` · OS: Windows / macOS / Linux · License: Apache-2.0
-<!-- automd:compat -->
+DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` (adapted for `0.4.1-alpha.1` PTC default mode) · Node.js `^24.22.3 || >=26.13.1` · OS: Windows / macOS / Linux · License: Apache-2.0
+<!-- /automd:compat -->
 
 ## Extensions & Advanced Usage
 
@@ -105,3 +103,4 @@ Licensed under the [Apache-2.0 License](LICENSE). Community plugin, not affiliat
 ### 从 DSH Desktop 市场安装
 
 所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
+<!-- /automd:footer -->
