@@ -15,6 +15,7 @@ import { ImageRuntime, type EvidencePort } from './runtime.ts'
 import { makeImageCheckTool } from './tools/image-check.ts'
 import { makeImageCompareTool } from './tools/image-compare.ts'
 import { makeImageReportTool } from './tools/image-report.ts'
+import { isFiberLive } from '@perrylink/dsh-core/runtime/lifecycle'
 
 /** Cordis plugin name. */
 export const name = 'image-integrity'
@@ -43,8 +44,8 @@ export { makeImageReportTool } from './tools/image-report.ts'
  * @param config - raw plugin config.
  */
 export function apply(ctx: Context, config: ConfigShape): void {
+  if (!isFiberLive(ctx)) return
   const fiber = (ctx as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
-  if (fiber?.isDisposed || fiber?.signal?.aborted) return
   const resolved = resolveConfig(config)
   const logger = ctx.logger('image-integrity')
   if (!resolved.enabled) {
